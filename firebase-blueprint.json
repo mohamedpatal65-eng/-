@@ -1,0 +1,239 @@
+{
+  "entities": {
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Prep 3 student study profile and weekly revision progress summary",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated student UID matching request.auth.uid"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Student display name shown in greetings"
+        },
+        "termTitle": {
+          "type": "string",
+          "description": "Current academic term label"
+        },
+        "dailyStudyHours": {
+          "type": "integer",
+          "description": "Target daily study hours (1 to 12)"
+        },
+        "streakDays": {
+          "type": "integer",
+          "description": "Consecutive study days counter"
+        },
+        "totalCompletedSessions": {
+          "type": "integer",
+          "description": "Cumulative completed revision sessions"
+        },
+        "preferredSubject": {
+          "type": "string",
+          "description": "Optional subject code the student wants to focus on"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "termTitle",
+        "dailyStudyHours",
+        "streakDays",
+        "totalCompletedSessions",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ScheduleSession": {
+      "title": "ScheduleSession",
+      "description": "A single revision block inside the student's weekly study schedule",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID matching path wildcard userId"
+        },
+        "dayOfWeek": {
+          "type": "string",
+          "enum": ["SATURDAY", "SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY"],
+          "description": "Egyptian school week day starting Saturday"
+        },
+        "dayOrder": {
+          "type": "integer",
+          "description": "Sort order 0 (Saturday) through 6 (Friday)"
+        },
+        "timeSlot": {
+          "type": "string",
+          "description": "Human-readable Arabic time slot label"
+        },
+        "subject": {
+          "type": "string",
+          "enum": ["ARABIC", "MATH", "SCIENCE", "SOCIAL_STUDIES", "ENGLISH", "ICT_RELIGION"],
+          "description": "Core Prep 3 Term 1 2027 subject code"
+        },
+        "topic": {
+          "type": "string",
+          "description": "Revision lesson or unit title"
+        },
+        "focusNote": {
+          "type": "string",
+          "description": "Optional key focus note or exercise tip"
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "description": "Planned session duration in minutes (10 to 300)"
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the student completed this revision session"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "dayOfWeek",
+        "dayOrder",
+        "timeSlot",
+        "subject",
+        "topic",
+        "durationMinutes",
+        "completed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TutorMessage": {
+      "title": "TutorMessage",
+      "description": "A chat turn between the student and the AI private tutor",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID matching path wildcard userId"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "model"],
+          "description": "Message author role"
+        },
+        "subject": {
+          "type": "string",
+          "enum": ["GENERAL", "ARABIC", "MATH", "SCIENCE", "SOCIAL_STUDIES", "ENGLISH", "ICT_RELIGION"],
+          "description": "Subject context for the tutor turn"
+        },
+        "text": {
+          "type": "string",
+          "description": "Message text content"
+        },
+        "hasAttachment": {
+          "type": "boolean",
+          "description": "Whether the student attached a homework photo"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "role",
+        "subject",
+        "text",
+        "hasAttachment",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Saved quick revision quiz score for a Prep 3 subject",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID matching path wildcard userId"
+        },
+        "subject": {
+          "type": "string",
+          "enum": ["ARABIC", "MATH", "SCIENCE", "SOCIAL_STUDIES", "ENGLISH", "ICT_RELIGION"],
+          "description": "Subject code for the quiz"
+        },
+        "topic": {
+          "type": "string",
+          "description": "Topic covered by the quiz"
+        },
+        "score": {
+          "type": "integer",
+          "description": "Number of correct answers"
+        },
+        "totalQuestions": {
+          "type": "integer",
+          "description": "Total number of questions in the quiz"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "subject",
+        "topic",
+        "score",
+        "totalQuestions",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Per-user profile and study progress metrics"
+    },
+    "/users/{userId}/schedule_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/ScheduleSession" },
+      "description": "Weekly revision schedule blocks for a student"
+    },
+    "/users/{userId}/tutor_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/TutorMessage" },
+      "description": "AI private tutor conversation messages for a student"
+    },
+    "/users/{userId}/quiz_attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Saved subject quiz scores for a student"
+    }
+  }
+}

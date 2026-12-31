@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">أستاذي</string>
+    <string name="app_tagline">مدرسك الخاص وجدول المراجعة الأسبوعي</string>
+    <string name="term_label">الصف الثالث الإعدادي • الترم الأول 2027</string>
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_schedule">الجدول</string>
+    <string name="nav_board">السبورة</string>
+    <string name="nav_tutor">المدرس</string>
+    <string name="nav_quiz">الاختبارات</string>
+    <string name="sign_in_google">تسجيل الدخول بحساب Google</string>
+    <string name="sign_out">تسجيل الخروج</string>
+    <string name="cd_hero_banner">صورة مكتب دراسة منظم لمواد الصف الثالث الإعدادي</string>
+    <string name="cd_tutor_avatar">شعار المدرس الذكي أستاذي</string>
+    <string name="cd_auth_welcome">رسم توضيحي لمواد الصف الثالث الإعدادي</string>
+    <string name="cd_add_session">إضافة حصة مراجعة</string>
+    <string name="cd_attach_image">إرفاق صورة سؤال</string>
+    <string name="cd_send_message">إرسال السؤال للمدرس الذكي</string>
+    <string name="cd_delete_session">حذف حصة المراجعة</string>
+    <string name="cd_edit_session">تعديل حصة المراجعة</string>
+    <string name="cd_toggle_draw">تفعيل أو إيقاف الكتابة على السبورة</string>
+    <string name="cd_speak_step">الاستماع لشرح المعلم الذكي</string>
+    <string name="cd_switch_board_theme">تبديل لون السبورة</string>
+</resources>

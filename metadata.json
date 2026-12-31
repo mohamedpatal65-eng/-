@@ -1,0 +1,6 @@
+{
+  "name": "أستاذي",
+  "description": "مدرسك الخاص الذكي وجدول المراجعة الأسبوعي لجميع مواد الصف الثالث الإعدادي الترم الأول 2027",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
